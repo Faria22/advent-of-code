@@ -28,7 +28,7 @@ advent-of-code/
 │   │   │   └── test.py
 │   │   └── ...
 │   ├── ...
-│   └── 2025/
+│   └── 2026/
 ├── scripts/
 └── aocctl
 ```
