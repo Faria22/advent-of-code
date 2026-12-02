@@ -1,22 +1,26 @@
+from collections import Counter
+from math import prod
 from pathlib import Path
 
 INPUT_PATH = Path(__file__).parent / 'input.txt'
 
 
-def parse_data(input_path: Path) -> list[str]:
-    return input_path.read_text().strip().split('\n')
+def parse_data(input_path: Path) -> list[int]:
+    return [int(x) for x in input_path.read_text().strip().split('\n')]
 
 
 def part_one(input_path: Path) -> int:
     """Return the answer to part one."""
-    data = parse_data(input_path)  # ruff: ignore[unused-variable]
-    return 0
+    ids = parse_data(input_path)
+    top_three = Counter(ids).most_common(3)
+    return prod(top[0] for top in top_three)
 
 
 def part_two(input_path: Path) -> int:
     """Return the answer to part two."""
-    data = parse_data(input_path)  # ruff: ignore[unused-variable]
-    return 0
+    ids = parse_data(input_path)
+    bottom_three = Counter(ids).most_common()[-3:]
+    return prod(top[0] for top in bottom_three)
 
 
 def main() -> None:
